@@ -27,27 +27,31 @@ const customerRcSchema = new mongoose.Schema(
         dte.setFullYear(dte.getFullYear() + 5); // +5 year
         return dte;
       },
-     
-    }, 
-    makerName: {
-        type: String,
-        required : true ,
-        enum: [
-          "bajaj motor company ltd",
-          "tvs motor company ltd",
-          "hero motor company ltd",
-          "honda motor company ltd",
-          "yamaha motor company ltd",
-          "royal enfield motor company ltd",
-        ],
-
-      },
-    modelName : {
-      type :String , required : true
     },
-    colour : {
-      type : String , required : true
-    }
+    makerName: {
+      type: String,
+      required: true,
+      enum: [
+        "bajaj motor company ltd",
+        "tvs motor company ltd",
+        "hero motor company ltd",
+        "honda motor company ltd",
+        "yamaha motor company ltd",
+        "royal enfield motor company ltd",
+      ],
+    },
+    modelName: {
+      type: String,
+      required: true,
+    },
+    colour: {
+      type: String,
+      required: true,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
   },
   { timestamps: true },
 );
